@@ -1,0 +1,161 @@
+texto,categoria
+El sistema deberá permitir registrar nuevos productos en el catálogo.,funcional
+El cliente podrá agregar artículos al carrito de compras.,funcional
+La biblioteca deberá emitir comprobantes de préstamo.,funcional
+El usuario podrá editar los datos de su perfil.,funcional
+La aplicación generará facturas por cada venta confirmada.,funcional
+El administrador podrá crear grupos de estudiantes.,funcional
+Se deberá calcular el saldo pendiente de cada cuenta.,funcional
+La plataforma enviará recordatorios de citas programadas.,funcional
+El docente podrá publicar las calificaciones del curso.,funcional
+El sistema permitirá cancelar una reserva de hotel.,funcional
+Los clientes podrán consultar el historial de pedidos.,funcional
+La aplicación deberá exportar reportes de inventario en CSV.,funcional
+Se deberá registrar la asistencia de los empleados.,funcional
+El usuario podrá adjuntar documentos a una solicitud.,funcional
+El sistema permitirá buscar libros por autor o título.,funcional
+La tienda calculará el importe total con impuestos.,funcional
+El operador podrá asignar vehículos a rutas de reparto.,funcional
+La plataforma notificará al comprador cuando se despache el pedido.,funcional
+El estudiante podrá inscribirse en las materias disponibles.,funcional
+El sistema deberá generar una lista de participantes por evento.,funcional
+El cajero podrá aplicar cupones a una compra.,funcional
+Se permitirá modificar la fecha de una cita médica.,funcional
+La aplicación mostrará los horarios de transporte disponibles.,funcional
+El supervisor podrá aprobar solicitudes de vacaciones.,funcional
+El paciente podrá descargar sus resultados de laboratorio.,funcional
+El sistema registrará las devoluciones de mercancía.,funcional
+El usuario podrá compartir una receta con otros miembros.,funcional
+La aplicación permitirá crear listas de reproducción.,funcional
+Se deberá actualizar el estado de una incidencia.,funcional
+La plataforma calculará las comisiones de los vendedores.,funcional
+El sistema permitirá filtrar transacciones por fecha.,funcional
+El cliente podrá seleccionar un método de envío.,funcional
+El bibliotecario podrá renovar el plazo de un préstamo.,funcional
+La aplicación deberá almacenar las respuestas de una encuesta.,funcional
+El entrenador podrá asignar rutinas de ejercicio.,funcional
+Se deberá emitir una constancia al finalizar un curso.,funcional
+La plataforma permitirá enviar mensajes entre participantes.,funcional
+El sistema agrupará los gastos por categoría contable.,funcional
+El operador podrá imprimir etiquetas para los paquetes.,funcional
+El usuario podrá añadir una dirección de entrega.,funcional
+Las contraseñas deberán almacenarse mediante un hash con salt.,seguridad
+El acceso administrativo requerirá autenticación multifactor.,seguridad
+Las comunicaciones deberán cifrarse mediante TLS.,seguridad
+El sistema bloqueará la cuenta tras cinco intentos fallidos de autenticación.,seguridad
+Solo los usuarios autorizados podrán consultar expedientes médicos.,seguridad
+Las sesiones deberán expirar después de un periodo de inactividad.,seguridad
+Se deberán validar las entradas para evitar inyección SQL.,seguridad
+Los archivos confidenciales deberán cifrarse en reposo.,seguridad
+El sistema registrará los intentos de acceso no autorizado.,seguridad
+Los permisos se asignarán según el rol de cada usuario.,seguridad
+Los tokens de recuperación de contraseña deberán caducar.,seguridad
+Las copias de respaldo deberán protegerse con cifrado.,seguridad
+Se impedirá que un usuario acceda a los pedidos de otra cuenta.,seguridad
+La API exigirá credenciales válidas para consultar datos privados.,seguridad
+La aplicación deberá revocar las sesiones al cambiar la contraseña.,seguridad
+Se deberán ocultar los datos de tarjetas en los registros del sistema.,seguridad
+El sistema verificará la integridad de los archivos mediante firmas digitales.,seguridad
+Las claves de acceso no deberán incluirse en el código fuente.,seguridad
+Las solicitudes deberán protegerse contra ataques CSRF.,seguridad
+El portal deberá rechazar certificados digitales inválidos.,seguridad
+La contraseña deberá tener al menos doce caracteres.,seguridad
+Los registros de auditoría deberán estar protegidos contra modificaciones.,seguridad
+Se deberá limitar el acceso a los datos personales de estudiantes.,seguridad
+El sistema deberá impedir la ejecución de scripts introducidos por usuarios.,seguridad
+Las credenciales temporales deberán utilizarse una sola vez.,seguridad
+Los administradores deberán confirmar su identidad antes de cambiar permisos.,seguridad
+Se deberá impedir el acceso directo a recursos protegidos sin autorización.,seguridad
+Los datos de pago deberán transmitirse por un canal cifrado.,seguridad
+Los archivos adjuntos deberán verificarse para detectar malware.,seguridad
+El sistema deberá aplicar el principio de mínimo privilegio.,seguridad
+La aplicación no deberá revelar contraseñas en mensajes de error.,seguridad
+Los tokens de sesión deberán generarse de manera impredecible.,seguridad
+Los usuarios suspendidos no podrán autenticarse en el portal.,seguridad
+Se deberán invalidar enlaces de recuperación después de su uso.,seguridad
+El acceso a la base de datos exigirá una cuenta con permisos restringidos.,seguridad
+El navegador deberá recibir cookies de sesión marcadas como seguras.,seguridad
+El sistema deberá detectar y registrar cambios de privilegios.,seguridad
+Las solicitudes con credenciales incorrectas deberán ser rechazadas.,seguridad
+Los informes confidenciales solo serán visibles para personal autorizado.,seguridad
+Se deberá verificar la identidad antes de permitir operaciones sensibles.,seguridad
+La búsqueda de productos deberá responder en menos de dos segundos.,rendimiento
+El servidor deberá soportar quinientos usuarios concurrentes.,rendimiento
+La página principal deberá cargar en menos de tres segundos.,rendimiento
+El consumo de memoria no deberá superar los 512 MB.,rendimiento
+La API deberá procesar al menos cien solicitudes por segundo.,rendimiento
+El informe mensual deberá generarse en menos de diez segundos.,rendimiento
+La latencia de los mensajes no deberá superar los 200 milisegundos.,rendimiento
+El proceso de importación deberá leer mil registros por minuto.,rendimiento
+La aplicación deberá mantener el uso de CPU por debajo del 70 por ciento.,rendimiento
+El sistema deberá responder a las consultas en menos de un segundo bajo carga normal.,rendimiento
+La descarga de un archivo de 10 MB deberá completarse en cinco segundos.,rendimiento
+El motor de búsqueda deberá atender doscientas consultas simultáneas.,rendimiento
+La sincronización de datos deberá tardar como máximo treinta segundos.,rendimiento
+El procesamiento de imágenes deberá finalizar en dos segundos por archivo.,rendimiento
+La base de datos deberá ejecutar consultas de inventario en 300 milisegundos.,rendimiento
+La aplicación deberá iniciar en menos de cuatro segundos.,rendimiento
+El servidor deberá mantener una tasa de mil transacciones por minuto.,rendimiento
+El tiempo de respuesta del pago no deberá exceder tres segundos.,rendimiento
+La exportación de diez mil filas deberá completarse en un minuto.,rendimiento
+El servicio deberá soportar picos de carga de mil conexiones concurrentes.,rendimiento
+El reproductor deberá iniciar la transmisión en menos de dos segundos.,rendimiento
+La actualización del tablero deberá realizarse en 500 milisegundos.,rendimiento
+El proceso por lotes deberá finalizar en menos de una hora.,rendimiento
+La aplicación móvil deberá consumir menos de 100 MB de memoria.,rendimiento
+El sistema deberá procesar cincuenta imágenes por segundo.,rendimiento
+La consulta de disponibilidad deberá tener una latencia inferior a 150 milisegundos.,rendimiento
+El envío de notificaciones masivas deberá completarse en diez segundos.,rendimiento
+El tiempo de respuesta deberá mantenerse bajo cinco segundos con carga máxima.,rendimiento
+La generación de una factura deberá tardar menos de un segundo.,rendimiento
+El servicio deberá utilizar menos de dos núcleos de CPU bajo carga habitual.,rendimiento
+La pantalla de resultados deberá renderizarse en menos de 800 milisegundos.,rendimiento
+El almacenamiento deberá admitir una escritura sostenida de 20 MB por segundo.,rendimiento
+La cola deberá despachar al menos sesenta trabajos por minuto.,rendimiento
+La carga inicial del catálogo no deberá exceder dos segundos.,rendimiento
+El sistema deberá completar la copia de mil documentos en cinco minutos.,rendimiento
+La aplicación deberá admitir cien conexiones sin degradar la latencia establecida.,rendimiento
+El cálculo de estadísticas deberá finalizar en menos de quince segundos.,rendimiento
+La transferencia de datos deberá alcanzar cinco megabytes por segundo.,rendimiento
+La consulta de historial deberá responder en menos de 500 milisegundos.,rendimiento
+El servicio de autenticación deberá procesar cincuenta peticiones por segundo.,rendimiento
+Los botones principales deberán tener etiquetas fáciles de comprender.,usabilidad
+La interfaz deberá permitir navegar utilizando únicamente el teclado.,usabilidad
+Los mensajes de error deberán explicar cómo corregir el problema.,usabilidad
+El tamaño del texto deberá poder ajustarse desde la interfaz.,usabilidad
+El formulario deberá señalar claramente los campos obligatorios.,usabilidad
+Los iconos deberán acompañarse de texto descriptivo.,usabilidad
+La aplicación deberá ofrecer instrucciones visibles para usuarios nuevos.,usabilidad
+El menú principal deberá mantener una estructura consistente entre pantallas.,usabilidad
+La interfaz deberá proporcionar contraste suficiente entre texto y fondo.,usabilidad
+Los usuarios deberán poder deshacer una eliminación accidental desde la pantalla.,usabilidad
+El sistema deberá mostrar retroalimentación visual durante las operaciones.,usabilidad
+Las acciones principales deberán estar disponibles en un máximo de tres clics.,usabilidad
+El formulario deberá conservar los datos cuando ocurra un error de validación.,usabilidad
+La navegación deberá indicar en qué sección se encuentra el usuario.,usabilidad
+Los controles deberán ser compatibles con lectores de pantalla.,usabilidad
+La interfaz deberá usar un lenguaje comprensible para personas sin experiencia técnica.,usabilidad
+Los diálogos de confirmación deberán explicar las consecuencias de una acción.,usabilidad
+El sitio deberá adaptar su presentación al tamaño de la pantalla.,usabilidad
+El usuario deberá poder distinguir el foco del teclado visualmente.,usabilidad
+La aplicación deberá mostrar ejemplos del formato esperado en los campos.,usabilidad
+Las opciones de configuración deberán agruparse mediante títulos claros.,usabilidad
+La interfaz deberá evitar depender exclusivamente del color para comunicar estados.,usabilidad
+Los enlaces deberán distinguirse claramente del texto normal.,usabilidad
+El sistema deberá proporcionar una salida visible de cada asistente.,usabilidad
+Los formularios deberán indicar el progreso de los pasos restantes.,usabilidad
+El diseño deberá utilizar los mismos iconos para acciones equivalentes.,usabilidad
+Los mensajes de confirmación deberán ser breves y comprensibles.,usabilidad
+La aplicación deberá mostrar ayuda contextual junto a los controles complejos.,usabilidad
+El usuario deberá identificar fácilmente el botón para regresar.,usabilidad
+La pantalla deberá tener un orden de lectura lógico.,usabilidad
+Las tablas deberán utilizar encabezados descriptivos para sus columnas.,usabilidad
+El registro deberá poder completarse sin consultar documentación externa.,usabilidad
+Las alertas deberán ser perceptibles para personas con daltonismo.,usabilidad
+Los controles táctiles deberán tener suficiente separación para evitar pulsaciones accidentales.,usabilidad
+La aplicación deberá mostrar indicadores claros de carga.,usabilidad
+El usuario deberá poder corregir una selección antes de confirmar.,usabilidad
+El diseño deberá facilitar la localización de las opciones frecuentes.,usabilidad
+La interfaz deberá proporcionar nombres accesibles a los botones sin texto.,usabilidad
+El sistema deberá evitar mensajes que utilicen códigos técnicos incomprensibles.,usabilidad
+Los campos relacionados deberán presentarse juntos para facilitar la captura.,usabilidad

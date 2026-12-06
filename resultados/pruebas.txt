@@ -1,0 +1,13 @@
+test_dataset_equilibrado (test_clasificador.PruebasClasificador.test_dataset_equilibrado) ... ok
+test_duplicados (test_clasificador.PruebasClasificador.test_duplicados) ... ok
+test_entrada_invalida (test_clasificador.PruebasClasificador.test_entrada_invalida) ... ok
+test_evaluacion (test_clasificador.PruebasClasificador.test_evaluacion) ... ok
+test_normalizacion (test_clasificador.PruebasClasificador.test_normalizacion) ... ok
+test_predicciones (test_clasificador.PruebasClasificador.test_predicciones) ... ok
+test_vocabulario_aprendido_solo_en_entrenamiento (test_clasificador.PruebasClasificador.test_vocabulario_aprendido_solo_en_entrenamiento) ... ok
+test_vocabulario_desconocido (test_clasificador.PruebasClasificador.test_vocabulario_desconocido) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.480s
+
+OK

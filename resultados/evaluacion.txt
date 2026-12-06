@@ -1,0 +1,34 @@
+
+Naive Bayes: exactitud=0.7500, F1 macro=0.7446
+              precision    recall  f1-score   support
+
+   funcional       0.75      0.75      0.75         8
+   seguridad       0.83      0.62      0.71         8
+ rendimiento       0.67      1.00      0.80         8
+  usabilidad       0.83      0.62      0.71         8
+
+    accuracy                           0.75        32
+   macro avg       0.77      0.75      0.74        32
+weighted avg       0.77      0.75      0.74        32
+
+[[6 1 0 1]
+ [0 5 3 0]
+ [0 0 8 0]
+ [2 0 1 5]]
+
+Random Forest: exactitud=0.6875, F1 macro=0.6780
+              precision    recall  f1-score   support
+
+   funcional       0.54      0.88      0.67         8
+   seguridad       0.62      0.62      0.62         8
+ rendimiento       0.88      0.88      0.88         8
+  usabilidad       1.00      0.38      0.55         8
+
+    accuracy                           0.69        32
+   macro avg       0.76      0.69      0.68        32
+weighted avg       0.76      0.69      0.68        32
+
+[[7 1 0 0]
+ [2 5 1 0]
+ [1 0 7 0]
+ [3 2 0 3]]
