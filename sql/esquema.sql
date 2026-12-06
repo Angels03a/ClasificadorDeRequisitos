@@ -1,16 +1,17 @@
-CREATE DATABASE IF NOT EXISTS clasificador_requisitos CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE clasificador_requisitos;
-CREATE TABLE IF NOT EXISTS requisitos (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    texto VARCHAR(1000) NOT NULL,
-    categoria ENUM('funcional','seguridad','rendimiento','usabilidad') NOT NULL,
-    huella CHAR(64) NOT NULL UNIQUE
-);
+-- Esquema nuevo: no modifica ni elimina la base histórica de cuatro clases.
+CREATE DATABASE IF NOT EXISTS clasificador_requisitos_v2
+    CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE clasificador_requisitos_v2;
+
 CREATE TABLE IF NOT EXISTS clasificaciones (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    consulta CHAR(36) NOT NULL,
     texto VARCHAR(1000) NOT NULL,
     modelo VARCHAR(40) NOT NULL,
-    categoria ENUM('funcional','seguridad','rendimiento','usabilidad') NOT NULL,
+    configuracion VARCHAR(8) NOT NULL,
+    categoria ENUM('funcional','seguridad','rendimiento','usabilidad','escalabilidad') NOT NULL,
     probabilidad DECIMAL(7,6) NOT NULL,
-    fecha TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
+    probabilidades JSON NOT NULL,
+    fecha TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_consulta_modelo (consulta, modelo)
+) ENGINE=InnoDB;
