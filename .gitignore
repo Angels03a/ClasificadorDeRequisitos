@@ -7,3 +7,4 @@ datos/original/
 datos/procesados/
 *.pyc
 resultados/validacion_provisional/
+resultados/evaluacion_final/predicciones.csv

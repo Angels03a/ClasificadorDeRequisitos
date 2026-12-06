@@ -6,10 +6,10 @@ Multinomial Naive Bayes y Random Forest, con Bag of Words.
 
 ## Estado del proyecto
 
-F00–F03 completadas: núcleo validado y experimentación real de validación
-cruzada ejecutada. F04 (evaluación final), F05 (prototipo y MySQL),
-F06 (Colab y artículo) y F07 (cierre) pendientes. La prueba final de 80
-requisitos sigue sin evaluarse.
+F00–F04 completadas: núcleo validado, experimentación de validación cruzada
+y evaluación independiente ejecutadas. F05 (prototipo y MySQL), F06 (Colab
+y artículo) y F07 (cierre) pendientes. E1 obtuvo 82.50 % de Accuracy y
+80.60 % de F1 macro en prueba; E4 obtuvo 80.00 % y 62.92 %, respectivamente.
 
 ## Instalación y datos (Windows / PowerShell)
 
@@ -54,7 +54,10 @@ La experimentación completa se ejecuta con `python ejecutar_experimentos.py`.
 Conservar los cinco reportes en `resultados/experimentos/`; el comando no
 sobrescribe ejecuciones anteriores. Ver [resultados de validación y protocolo](docs/experimentacion.md).
 E1 y E4 fueron seleccionadas por F1 macro medio de validación. La evaluación
-independiente se realizará en F04. El prototipo cargará los Pipelines seleccionados desde
+independiente se ejecuta con `python ejecutar_evaluacion_final.py` y conserva
+los resultados en `resultados/evaluacion_final/`. No repetir la evaluación
+para cambiar hiperparámetros. Ver [evaluación y análisis](docs/evaluacion_final.md).
+El prototipo cargará los Pipelines seleccionados desde
 `datos/procesados/modelos.joblib` sin reentrenarlos. Solo cargar artefactos
 generados por este proyecto y de confianza. La importación y evaluación desde
 MySQL están deshabilitadas hasta revisar la integración en F05.
@@ -68,6 +71,7 @@ MySQL están deshabilitadas hasta revisar la integración en F05.
 - `clasificador/evaluacion.py`: validación cruzada y gráficas provisionales.
 - `clasificador/entrenamiento.py`: selección, entrenamiento y persistencia.
 - `clasificador/experimentacion.py`, `ejecutar_experimentos.py`: ejecución y registro reproducible de F03.
+- `clasificador/evaluacion_final.py`, `ejecutar_evaluacion_final.py`: evaluación independiente y persistencia de E1 y E4.
 - `clasificador/servicio.py`: inferencia con modelos entrenados.
 - `clasificador/interfaz.py`, `repositorio.py`, `sql/`: componentes del prototipo, pendientes de adecuación y validación en F05.
 - `pruebas/`: pruebas automatizadas.
