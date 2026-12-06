@@ -1,59 +1,73 @@
-# Clasificador de requisitos
+# Clasificador de requisitos de software
 
-Proyecto de Inteligencia Artificial: clasificación supervisada de requisitos de software en cuatro categorías mediante Naive Bayes multinomial y Random Forest.
+Proyecto académico de Inteligencia Artificial, Universidad Veracruzana.
+Clasificación supervisada multiclase de requisitos en inglés mediante
+Multinomial Naive Bayes y Random Forest, con Bag of Words.
 
-## Instalación (Windows / PowerShell)
+## Estado del proyecto
 
-Requisitos: Python 3.11 o 3.12 con Tkinter, MySQL Server 8 y, opcionalmente, MySQL Workbench. Desde la carpeta del proyecto:
+F00 y F01 completadas. Núcleo de F02 implementado; el cierre se verifica con
+las pruebas automatizadas. F03 (experimentación), F04 (evaluación final),
+F05 (prototipo y MySQL), F06 (Colab y artículo) y F07 (cierre) pendientes.
+No existen todavía métricas experimentales definitivas del corpus real.
+
+## Instalación y datos (Windows / PowerShell)
+
+Python 3.11 o 3.12. Desde la raíz del proyecto:
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-lock.txt
 ```
 
-En MySQL Workbench, conectarse al servidor local, abrir `sql/esquema.sql` y ejecutar todo el script. Se puede usar una cuenta local que tenga permisos de SELECT e INSERT sobre las dos tablas (la creación de la base requiere una cuenta administrativa). Configurar la conexión en PowerShell:
+Obtener los archivos `nfr.txt` y `test.txt` del [Software Requirements Dataset](https://www.kaggle.com/datasets/iamsouvik/software-requirements-dataset)
+y colocarlos en `datos/original/`. Consultar [la auditoría](docs/auditoria_dataset.md)
+para verificar sus huellas SHA-256. La licencia de redistribución no está confirmada;
+no publicar los originales ni sus derivados en Git.
 
 ```powershell
-$env:MYSQL_HOST = 'localhost'
-$env:MYSQL_PORT = '3306'
-$env:MYSQL_USER = 'root' # Cambiar por la cuenta local de MySQL
-$credencial = Read-Host 'Contraseña de MySQL' -AsSecureString
-$env:MYSQL_PASSWORD = [System.Net.NetworkCredential]::new('', $credencial).Password
-.\.venv\Scripts\python.exe principal.py importar
-.\.venv\Scripts\python.exe principal.py evaluar
-.\.venv\Scripts\python.exe principal.py interfaz
+python auditar_dataset.py
+python preparar_dataset.py
+python -m unittest discover -s pruebas -v
 ```
 
-No se almacena la contraseña en el código. Las variables solo aplican a esa sesión de PowerShell. Para eliminarla al terminar: `Remove-Item Env:MYSQL_PASSWORD`.
+La preparación genera `datos/procesados/requisitos.csv` con 400 registros
+etiquetados. Las pruebas del núcleo usan datos artificiales controlados y no
+requieren MySQL ni el corpus de Kaggle.
 
-`importar` carga los 160 registros iniciales. Si se repite, no duplica los requisitos con el mismo texto normalizado; conserva las etiquetas ya almacenadas. No borra registros existentes. La interfaz entrena ambos modelos con el dataset de MySQL y guarda dos predicciones por consulta, sin agregar predicciones al conjunto etiquetado. Si falla el guardado, lo indica.
+## Protocolo experimental
 
-## Evaluar sin MySQL y ejecutar pruebas
+- Cinco categorías: funcional, seguridad, rendimiento, usabilidad y escalabilidad.
+- Partición estratificada 80/20: 320 registros de entrenamiento y 80 de prueba.
+- Validación cruzada estratificada de cinco folds (256/64); semilla 42.
+- Ocho configuraciones predefinidas; selección por F1 macro medio de validación.
+- Pipeline de normalización, Bag of Words y clasificador; el vocabulario se ajusta únicamente con los datos de ajuste de cada fold.
+- Sin balanceo artificial inicial. El conjunto de prueba queda reservado para F04.
 
-```powershell
-.\.venv\Scripts\python.exe principal.py evaluar --csv
-.\.venv\Scripts\python.exe -m unittest discover -s pruebas -v
-```
+La orden `python principal.py evaluar --csv` es únicamente una validación
+provisional de las dos configuraciones base E3 y E5, no el experimento
+completo. No ejecutarla como sustituto de F03. Sus gráficas se generan en
+`resultados/validacion_provisional/` y no se versionan.
 
-El modo CSV es únicamente para evaluar y reproducir resultados sin configurar el servidor. Se generan tres gráficas en `resultados/` y el reporte por clase se imprime en consola. La interfaz sí requiere MySQL.
+La experimentación completa y la evaluación independiente se habilitarán en
+F03 y F04. El prototipo cargará los Pipelines seleccionados desde
+`datos/procesados/modelos.joblib` sin reentrenarlos. Solo cargar artefactos
+generados por este proyecto y de confianza. La importación y evaluación desde
+MySQL están deshabilitadas hasta revisar la integración en F05.
 
 ## Organización
 
-- `clasificador/texto.py`: normalización y validación de entradas.
-- `clasificador/dataset.py`: lectura y validación de los ejemplos etiquetados.
-- `clasificador/modelos.py`: creación de los dos clasificadores con Bag of Words.
-- `clasificador/evaluacion.py`: división estratificada, métricas y gráficas.
-- `clasificador/servicio.py`: entrenamiento para uso interactivo y predicción.
-- `clasificador/repositorio.py`: acceso a MySQL, consultas parametrizadas y transacciones.
-- `clasificador/interfaz.py`: presentación de resultados con Tkinter.
-- `principal.py`: punto de entrada y composición.
-- `docs/fundamentacion.md`: relación con la asignatura, metodología y resultados.
+- `auditar_dataset.py`, `preparar_dataset.py`: auditoría y preparación.
+- `clasificador/texto.py`, `dataset.py`: normalización, categorías y lectura.
+- `clasificador/particiones.py`: partición estratificada y folds.
+- `clasificador/modelos.py`: catálogo de configuraciones y Pipelines.
+- `clasificador/evaluacion.py`: validación cruzada y gráficas provisionales.
+- `clasificador/entrenamiento.py`: selección, entrenamiento y persistencia.
+- `clasificador/servicio.py`: inferencia con modelos entrenados.
+- `clasificador/interfaz.py`, `repositorio.py`, `sql/`: componentes del prototipo, pendientes de adecuación y validación en F05.
+- `pruebas/`: pruebas automatizadas.
+- `docs/`: auditoría y fundamentación académica.
+- `historico/prototipo_sintetico/`: datos y resultados del prototipo inicial; no son evidencia experimental del corpus real.
 
-## Demostración
-
-1. Importar el dataset y ejecutar la evaluación.
-2. Mostrar las matrices de confusión y comparar F1 macro.
-3. Abrir la interfaz e ingresar requisitos nuevos de distintas categorías.
-4. Consultar `SELECT * FROM clasificaciones ORDER BY id DESC;`.
-
-Los datos iniciales son ejemplos sintéticos redactados para este prototipo, no una colección empírica de proyectos reales. Deben ser revisados por el equipo antes de la entrega. Los resultados no garantizan generalización a requisitos reales; las predicciones pueden equivocarse y las probabilidades no son garantías de acierto.
+Ver [fundamentación y protocolo](docs/fundamentacion.md) para los detalles y limitaciones.

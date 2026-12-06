@@ -8,76 +8,113 @@
 - [14 - Random Forest](https://drive.google.com/file/d/1z5s2_3wTEyWQLU9gE9V_8kR63KqBQ-qx/view), diapositivas 2–8 y 11: ensamble, Bagging, bootstrap y selección aleatoria de características.
 - Apuntes Clase 12: Scikit-learn y Matplotlib.
 
-Se eligió la clasificación de texto del ejemplo de correo y se adaptó a cuatro categorías. No se incorporaron algoritmos ajenos a los materiales. Tkinter y MySQL son decisiones de implementación, no afirmaciones de que fueran enseñados en IA. Las notas y materiales no relacionados directamente con clasificación no se usaron para escoger algoritmos.
+Se reutilizan conceptos del curso para clasificación supervisada de texto.
+Tkinter y MySQL son decisiones de implementación, no técnicas de IA.
 
-## Categorías
+## Dataset y categorías
 
-- Funcional: comportamiento que el sistema debe ofrecer.
-- Seguridad: protección de información, permisos, autenticación, integridad.
-- Rendimiento: tiempo de respuesta, uso de recursos, concurrencia o capacidad de procesamiento.
-- Usabilidad: facilidad de uso, accesibilidad y comprensión de la interfaz.
+Se utiliza el Software Requirements Dataset de Kaggle. La auditoría y
+preparación están documentadas en `auditoria_dataset.md`. Se conservan 400
+requisitos en inglés, con una etiqueta por registro:
 
-Cada requisito inicial tiene una etiqueta predominante. Un requisito que mezcla varias preocupaciones puede resultar ambiguo; este prototipo no es multietiqueta. Conviene dividirlo en requisitos atómicos antes de clasificar.
+| Categoría | Registros |
+|---|---:|
+| Funcional | 208 |
+| Seguridad | 55 |
+| Rendimiento | 53 |
+| Usabilidad | 63 |
+| Escalabilidad | 21 |
 
-## Procedimiento
+El modelo es multiclase, no multietiqueta. Los requisitos con varias
+preocupaciones pueden ser ambiguos. Los ejemplos artificiales se conservan
+solo como antecedentes o fixtures de pruebas, no para los experimentos.
+
+## Procedimiento experimental
 
 ```mermaid
 flowchart TD
-    A[160 requisitos etiquetados] --> B[División estratificada 80/20]
-    B --> C[128 de entrenamiento]
-    B --> D[32 de prueba]
-    C --> E[Normalización y Bag of Words]
-    E --> F[Naive Bayes multinomial]
-    E --> G[Random Forest]
-    D --> H[Transformar usando vocabulario de entrenamiento]
-    H --> I[Predicciones de prueba de ambos modelos]
-    F --> I
-    G --> I
-    I --> J[F1 macro y matrices de confusión]
+    A[400 requisitos preparados] --> B[División estratificada 80/20]
+    B --> C[320 de entrenamiento]
+    B --> D[80 de prueba reservada]
+    C --> E[5 folds estratificados de 256/64]
+    E --> F[Normalización y Bag of Words dentro de cada Pipeline]
+    F --> G[8 configuraciones: Naive Bayes y Random Forest]
+    G --> H[Selección por F1 macro medio de validación]
+    H --> I[Reentrenar las mejores configuraciones con 320 registros]
+    I --> J[Evaluación final independiente en F04]
+    D --> J
+    J --> K[Persistir modelos seleccionados para el prototipo]
 ```
 
-La normalización convierte a minúsculas, sustituye signos de puntuación por espacios y unifica espacios. CountVectorizer tokeniza y cuenta palabras. Se conservan palabras comunes y cifras para no perder términos de negación o magnitudes relevantes. Cada Pipeline aprende el vocabulario solo con entrenamiento, usando la misma división para ambos modelos. Para la demostración interactiva se ajustan modelos nuevos con los 160 ejemplos; eso no altera las métricas de la evaluación separada.
+Se fija la semilla 42 en la partición, la validación cruzada y Random Forest.
+La normalización convierte a minúsculas, sustituye puntuación por espacios
+(conservando los caracteres de palabra de la expresión regular) y unifica
+espacios. CountVectorizer tokeniza y cuenta palabras. No se ajusta el
+vocabulario antes de dividir ni se aplica balanceo artificial inicial.
+Cada configuración utiliza los mismos folds y aprende solo con sus datos
+de ajuste. Los 80 ejemplos de prueba se mantienen fuera de la selección.
 
-Naive Bayes utiliza las frecuencias por clase y suavizado de Laplace (alfa = 1) para evitar probabilidades nulas. Random Forest utiliza 100 árboles, entrenados con muestras bootstrap y subconjuntos aleatorios de características en sus divisiones. En Scikit-learn, el bosque predice mediante la media de las probabilidades de sus árboles, que es una variante de la combinación de votos explicada en clase.
+### Configuraciones predefinidas
 
-## Resultados obtenidos
+| ID | Algoritmo | Parámetros variables | Stop words |
+|---|---|---|---|
+| E1 | Naive Bayes | alpha=0.1 | No |
+| E2 | Naive Bayes | alpha=0.5 | No |
+| E3 | Naive Bayes | alpha=1.0 | No |
+| E4 | Random Forest | 50 árboles, sin límite explícito | No |
+| E5 | Random Forest | 100 árboles, sin límite explícito | No |
+| E6 | Random Forest | 200 árboles, sin límite explícito | No |
+| E7 | Naive Bayes | alpha=1.0 | Inglés |
+| E8 | Random Forest | 100 árboles, profundidad máxima 10 | No |
 
-Prueba ejecutada con Python y scikit-learn 1.8.0, semilla 42, 32 ejemplos de prueba (8 por categoría). Matplotlib 3.10.8.
+Se estudian alpha (E1–E3), número de árboles (E4–E6), stop words
+(E3/E7) y profundidad (E5/E8). Naive Bayes multinomial utiliza frecuencias
+por clase y suavizado; Random Forest combina árboles y usa muestras
+bootstrap y subconjuntos de características. Se conservan los demás
+parámetros de las bibliotecas instaladas, registrados en el entorno fijado.
 
-| Modelo | Exactitud | F1 macro |
-|---|---:|---:|
-| Naive Bayes | 0.7500 | 0.7446 |
-| Random Forest | 0.6875 | 0.6780 |
+Se selecciona la mejor configuración por algoritmo y se identifica la mejor
+global mediante F1 macro medio de validación. En caso de empate exacto se
+conserva la primera configuración del catálogo. Los dos Pipelines seleccionados
+se ajustan con los 320 registros de entrenamiento y se evalúan con los 80
+reservados en F04; la prueba final no interviene en la selección.
 
-Naive Bayes acertó 24 de 32; Random Forest, 22 de 32. El F1 macro promedia el F1 de las cuatro categorías con igual peso. Las filas de las matrices representan etiquetas reales, las columnas predicciones, en orden funcional, seguridad, rendimiento y usabilidad.
+## Métricas y resultados
 
-| Modelo / F1 | Funcional | Seguridad | Rendimiento | Usabilidad |
-|---|---:|---:|---:|---:|
-| Naive Bayes | .75 | .71 | .80 | .71 |
-| Random Forest | .67 | .62 | .88 | .55 |
-
-El bosque tuvo dificultades con usabilidad (3/8 aciertos). Naive Bayes fue mejor en este experimento concreto; no se ajustaron parámetros buscando mejorar el resultado sobre prueba. No se debe afirmar superioridad general: la muestra es pequeña y sintética, y el conjunto de prueba es un único corte.
+F03 reportará los valores por fold, media y dispersión de Accuracy y F1 macro.
+F04 reportará Accuracy, Precision, Recall, F1 y Support por clase, F1 macro y
+matrices de confusión. Las filas son etiquetas reales y las columnas predicciones,
+en el orden de `CATEGORIAS`. Las métricas definitivas todavía no se han generado.
+Los resultados del prototipo sintético anterior no deben citarse como resultados
+experimentales del dataset real.
 
 ## Arquitectura
 
 ```mermaid
 flowchart LR
-    A[principal.py] --> B[Interfaz]
-    A --> C[Evaluación]
-    A --> D[Repositorio MySQL]
-    B --> E[Servicio de clasificación]
-    B -->|Función de guardado inyectada| D
-    C --> F[Modelos y vectorización]
-    E --> F
-    F --> G[Normalización]
-    D --> H[(MySQL)]
+    A[principal.py] --> B[Dataset y particiones]
+    A --> C[Evaluación provisional]
+    C --> D[Pipelines y catálogo]
+    E[Entrenamiento y selección] --> D
+    E --> F[Artefacto Joblib]
+    A --> G[Interfaz futura]
+    F --> G
+    G --> H[Servicio de clasificación]
+    G --> I[Repositorio MySQL pendiente]
+    I --> J[(MySQL)]
 ```
 
-Se usan módulos pequeños y funciones descriptivas. Solo se crean clases cuando hay estado compartido (ventana, modelos entrenados) o para representar una predicción. No se incluyen capas o patrones innecesarios.
+La selección, entrenamiento, inferencia y persistencia se mantienen separadas.
+La interfaz carga modelos ya entrenados. No se ajustan nuevos modelos al
+abrirla. La integración MySQL todavía no está validada; no usar su esquema
+anterior de cuatro clases con el dataset real.
 
-## Evidencia y pendientes
+## Limitaciones y pendientes
 
-- Ocho pruebas automatizadas del núcleo pasaron en el entorno de generación.
-- Evaluación real y gráficas incluidas en `resultados/`.
-- Pendiente: ejecutar instalación, creación de esquema, importación, interfaz y persistencia con MySQL en Windows. Este entorno no cuenta con el conector MySQL ni servidor configurado.
-- Pendiente: revisar las etiquetas iniciales y realizar una prueba con requisitos auténticos que no estén en el CSV.
+- Desbalance, especialmente escalabilidad (21 registros, cuatro en prueba).
+- El corpus está en inglés; las etiquetas se muestran en español.
+- No se dispone de identificadores de proyecto para efectuar una división por proyecto.
+- `test.txt` se reserva como conjunto complementario; su independencia no está confirmada y no contiene todas las clases seleccionadas.
+- La licencia de redistribución del corpus no está confirmada.
+- F03 y F04 deben producir las métricas reales y los artefactos reproducibles.
+- F05 debe adaptar el esquema SQL a cinco categorías y comprobar la interfaz y persistencia con MySQL.

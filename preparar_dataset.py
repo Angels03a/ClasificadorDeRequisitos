@@ -3,19 +3,11 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from auditar_dataset import leer_archivo
-from clasificador.texto import normalizar_texto
+from clasificador.texto import MAPA_CATEGORIAS as CATEGORIAS, normalizar_texto
 
 RAIZ = Path(__file__).resolve().parent
 RUTA_ORIGINAL = RAIZ / "datos" / "original" / "nfr.txt"
 RUTA_PROCESADA = RAIZ / "datos" / "procesados" / "requisitos.csv"
-
-CATEGORIAS = {
-    "F": "funcional",
-    "SE": "seguridad",
-    "PE": "rendimiento",
-    "US": "usabilidad",
-    "SC": "escalabilidad",
-}
 
 
 def limpiar_registros(registros):

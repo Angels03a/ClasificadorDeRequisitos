@@ -4,7 +4,7 @@ from pathlib import Path
 
 from clasificador.texto import CATEGORIAS, normalizar_texto, validar_requisito
 
-RUTA_DATASET = Path(__file__).resolve().parents[1] / 'datos' / 'requisitos.csv'
+RUTA_DATASET = Path(__file__).resolve().parents[1] / 'datos' / 'procesados' / 'requisitos.csv'
 
 
 def leer_dataset(ruta: Path = RUTA_DATASET) -> list[tuple[str, str]]:

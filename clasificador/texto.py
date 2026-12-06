@@ -1,6 +1,13 @@
 import re
 
-CATEGORIAS = ('funcional', 'seguridad', 'rendimiento', 'usabilidad')
+MAPA_CATEGORIAS = {
+    'F': 'funcional',
+    'SE': 'seguridad',
+    'PE': 'rendimiento',
+    'US': 'usabilidad',
+    'SC': 'escalabilidad',
+}
+CATEGORIAS = tuple(MAPA_CATEGORIAS.values())
 LONGITUD_MAXIMA = 1000
 
 
