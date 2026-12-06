@@ -1,0 +1,25 @@
+
+Archivo: nfr.txt
+Codificacion: UTF-8
+Lineas totales: 556
+Lineas vacias: 0
+Lineas invalidas: 0
+Numeros de lineas invalidas: []
+Registros validos: 556
+
+=== RESULTADOS DE LIMPIEZA ===
+Registros originales: 556
+Duplicados descartados: 2
+Registros contradictorios: 2
+Fuera del alcance: 152
+Registros finales: 400
+
+Distribucion final:
+funcional        208 (52.00%)
+usabilidad        63 (15.75%)
+seguridad         55 (13.75%)
+rendimiento       53 (13.25%)
+escalabilidad     21 (5.25%)
+
+Dataset generado: C:\IngSoftware\5to Semestre\IA\PROYECTO\ClasificadorDeRequisitos\datos\procesados\requisitos.csv
+Preparacion finalizada correctamente.

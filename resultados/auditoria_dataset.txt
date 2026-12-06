@@ -1,0 +1,77 @@
+=== AUDITORIA DEL DATASET ORIGINAL ===
+
+Archivo: nfr.txt
+Codificacion: UTF-8
+Lineas totales: 556
+Lineas vacias: 0
+Lineas invalidas: 0
+Numeros de lineas invalidas: []
+Registros validos: 556
+
+Distribucion de categorias:
+F     210 (37.77%)
+US     63 (11.33%)
+O      58 (10.43%)
+SE     56 (10.07%)
+PE     54 (9.71%)
+LF     34 (6.12%)
+A      21 (3.78%)
+SC     21 (3.78%)
+MN     17 (3.06%)
+L      10 (1.80%)
+FT     10 (1.80%)
+PO      2 (0.36%)
+
+Duplicados exactos: 1
+Repeticiones normalizadas: 3
+Textos con etiquetas contradictorias: 1
+Longitud minima: 37 caracteres
+Longitud maxima: 517 caracteres
+Longitud promedio: 116.42 caracteres
+Requisitos mayores de 1000 caracteres: 0
+
+Categorias candidatas:
+F: 210
+SE: 56
+PE: 54
+US: 63
+SC: 21
+Total de las cinco categorias: 404
+
+Archivo: test.txt
+Codificacion: UTF-8
+Lineas totales: 70
+Lineas vacias: 0
+Lineas invalidas: 0
+Numeros de lineas invalidas: []
+Registros validos: 70
+
+Distribucion de categorias:
+F      45 (64.29%)
+SE     10 (14.29%)
+LF      4 (5.71%)
+US      4 (5.71%)
+O       4 (5.71%)
+L       3 (4.29%)
+
+Duplicados exactos: 0
+Repeticiones normalizadas: 0
+Textos con etiquetas contradictorias: 0
+Longitud minima: 46 caracteres
+Longitud maxima: 279 caracteres
+Longitud promedio: 146.96 caracteres
+Requisitos mayores de 1000 caracteres: 0
+
+Categorias candidatas:
+F: 45
+SE: 10
+PE: 0
+US: 4
+SC: 0
+Total de las cinco categorias: 59
+
+=== SOLAPAMIENTO ENTRE ARCHIVOS ===
+Textos normalizados compartidos: 0
+Textos compartidos con etiquetas distintas: 0
+
+=== AUDITORIA FINALIZADA ===
