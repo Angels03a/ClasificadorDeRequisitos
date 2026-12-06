@@ -4,12 +4,6 @@ Proyecto académico de Inteligencia Artificial, Universidad Veracruzana.
 Clasificación supervisada multiclase de requisitos en inglés mediante
 Multinomial Naive Bayes y Random Forest, con Bag of Words.
 
-## Estado del proyecto
-
-F00–F05 implementadas y validadas: núcleo, experimentación, evaluación
-independiente y prototipo con persistencia MySQL. F06 (Colab y artículo)
-y F07 (cierre) pendientes. E1 obtuvo 82.50 % de Accuracy y
-80.60 % de F1 macro en prueba; E4 obtuvo 80.00 % y 62.92 %, respectivamente.
 
 ## Instalación y datos (Windows / PowerShell)
 
@@ -36,7 +30,7 @@ La preparación genera `datos/procesados/requisitos.csv` con 400 registros
 etiquetados. Las pruebas del núcleo usan datos artificiales controlados y no
 requieren MySQL ni el corpus de Kaggle.
 
-## Protocolo experimental
+## Experimento
 
 - Cinco categorías: funcional, seguridad, rendimiento, usabilidad y escalabilidad.
 - Partición estratificada 80/20: 320 registros de entrenamiento y 80 de prueba.
@@ -61,7 +55,7 @@ El prototipo carga los Pipelines seleccionados desde
 `datos/procesados/modelos.joblib` sin reentrenarlos. Solo cargar artefactos
 generados por este proyecto y de confianza. Se comprueba su huella contra F04.
 
-## Prototipo (F05)
+## Prototipo Funcional
 
 `python principal.py interfaz --sin-mysql` permite clasificar sin persistencia.
 `python principal.py interfaz` guarda ambas predicciones en MySQL si se ha
@@ -71,20 +65,3 @@ la base de datos solo registra el historial de consultas. La validación en
 Windows confirmó tres consultas, seis predicciones persistidas y cinco
 probabilidades por registro. Ver las evidencias en `docs/prototipo.md`.
 
-## Organización
-
-- `auditar_dataset.py`, `preparar_dataset.py`: auditoría y preparación.
-- `clasificador/texto.py`, `dataset.py`: normalización, categorías y lectura.
-- `clasificador/particiones.py`: partición estratificada y folds.
-- `clasificador/modelos.py`: catálogo de configuraciones y Pipelines.
-- `clasificador/evaluacion.py`: validación cruzada y gráficas provisionales.
-- `clasificador/entrenamiento.py`: selección, entrenamiento y persistencia.
-- `clasificador/experimentacion.py`, `ejecutar_experimentos.py`: ejecución y registro reproducible de F03.
-- `clasificador/evaluacion_final.py`, `ejecutar_evaluacion_final.py`: evaluación independiente y persistencia de E1 y E4.
-- `clasificador/servicio.py`: inferencia con modelos entrenados.
-- `clasificador/interfaz.py`, `repositorio.py`, `sql/`: componentes del prototipo y persistencia del historial (F05).
-- `pruebas/`: pruebas automatizadas.
-- `docs/`: auditoría y fundamentación académica.
-- `historico/prototipo_sintetico/`: datos y resultados del prototipo inicial; no son evidencia experimental del corpus real.
-
-Ver [fundamentación y protocolo](docs/fundamentacion.md) para los detalles y limitaciones.
