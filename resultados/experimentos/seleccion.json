@@ -1,0 +1,9 @@
+{
+  "criterio": "F1 macro medio de validacion cruzada",
+  "desempate": "primera configuracion del catalogo en empate exacto",
+  "por_algoritmo": {
+    "Naive Bayes": "E1",
+    "Random Forest": "E4"
+  },
+  "mejor_global": "E1"
+}

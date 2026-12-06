@@ -1,0 +1,354 @@
+[
+  {
+    "id": "E1",
+    "algoritmo": "Naive Bayes",
+    "parametros": {
+      "alpha": 0.1
+    },
+    "stop_words": null,
+    "parametros_clasificador": {
+      "alpha": 0.1,
+      "class_prior": null,
+      "fit_prior": true,
+      "force_alpha": true
+    },
+    "parametros_vectorizador": {
+      "analyzer": "word",
+      "binary": false,
+      "decode_error": "strict",
+      "dtype": "numpy.int64",
+      "encoding": "utf-8",
+      "input": "content",
+      "lowercase": true,
+      "max_df": 1.0,
+      "max_features": null,
+      "min_df": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "preprocessor": "clasificador.texto.normalizar_texto",
+      "stop_words": null,
+      "strip_accents": null,
+      "token_pattern": "(?u)\\b\\w\\w+\\b",
+      "tokenizer": null,
+      "vocabulary": null
+    }
+  },
+  {
+    "id": "E2",
+    "algoritmo": "Naive Bayes",
+    "parametros": {
+      "alpha": 0.5
+    },
+    "stop_words": null,
+    "parametros_clasificador": {
+      "alpha": 0.5,
+      "class_prior": null,
+      "fit_prior": true,
+      "force_alpha": true
+    },
+    "parametros_vectorizador": {
+      "analyzer": "word",
+      "binary": false,
+      "decode_error": "strict",
+      "dtype": "numpy.int64",
+      "encoding": "utf-8",
+      "input": "content",
+      "lowercase": true,
+      "max_df": 1.0,
+      "max_features": null,
+      "min_df": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "preprocessor": "clasificador.texto.normalizar_texto",
+      "stop_words": null,
+      "strip_accents": null,
+      "token_pattern": "(?u)\\b\\w\\w+\\b",
+      "tokenizer": null,
+      "vocabulary": null
+    }
+  },
+  {
+    "id": "E3",
+    "algoritmo": "Naive Bayes",
+    "parametros": {
+      "alpha": 1.0
+    },
+    "stop_words": null,
+    "parametros_clasificador": {
+      "alpha": 1.0,
+      "class_prior": null,
+      "fit_prior": true,
+      "force_alpha": true
+    },
+    "parametros_vectorizador": {
+      "analyzer": "word",
+      "binary": false,
+      "decode_error": "strict",
+      "dtype": "numpy.int64",
+      "encoding": "utf-8",
+      "input": "content",
+      "lowercase": true,
+      "max_df": 1.0,
+      "max_features": null,
+      "min_df": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "preprocessor": "clasificador.texto.normalizar_texto",
+      "stop_words": null,
+      "strip_accents": null,
+      "token_pattern": "(?u)\\b\\w\\w+\\b",
+      "tokenizer": null,
+      "vocabulary": null
+    }
+  },
+  {
+    "id": "E4",
+    "algoritmo": "Random Forest",
+    "parametros": {
+      "n_estimators": 50,
+      "max_depth": null
+    },
+    "stop_words": null,
+    "parametros_clasificador": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": null,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 50,
+      "n_jobs": null,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "parametros_vectorizador": {
+      "analyzer": "word",
+      "binary": false,
+      "decode_error": "strict",
+      "dtype": "numpy.int64",
+      "encoding": "utf-8",
+      "input": "content",
+      "lowercase": true,
+      "max_df": 1.0,
+      "max_features": null,
+      "min_df": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "preprocessor": "clasificador.texto.normalizar_texto",
+      "stop_words": null,
+      "strip_accents": null,
+      "token_pattern": "(?u)\\b\\w\\w+\\b",
+      "tokenizer": null,
+      "vocabulary": null
+    }
+  },
+  {
+    "id": "E5",
+    "algoritmo": "Random Forest",
+    "parametros": {
+      "n_estimators": 100,
+      "max_depth": null
+    },
+    "stop_words": null,
+    "parametros_clasificador": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": null,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 100,
+      "n_jobs": null,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "parametros_vectorizador": {
+      "analyzer": "word",
+      "binary": false,
+      "decode_error": "strict",
+      "dtype": "numpy.int64",
+      "encoding": "utf-8",
+      "input": "content",
+      "lowercase": true,
+      "max_df": 1.0,
+      "max_features": null,
+      "min_df": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "preprocessor": "clasificador.texto.normalizar_texto",
+      "stop_words": null,
+      "strip_accents": null,
+      "token_pattern": "(?u)\\b\\w\\w+\\b",
+      "tokenizer": null,
+      "vocabulary": null
+    }
+  },
+  {
+    "id": "E6",
+    "algoritmo": "Random Forest",
+    "parametros": {
+      "n_estimators": 200,
+      "max_depth": null
+    },
+    "stop_words": null,
+    "parametros_clasificador": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": null,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 200,
+      "n_jobs": null,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "parametros_vectorizador": {
+      "analyzer": "word",
+      "binary": false,
+      "decode_error": "strict",
+      "dtype": "numpy.int64",
+      "encoding": "utf-8",
+      "input": "content",
+      "lowercase": true,
+      "max_df": 1.0,
+      "max_features": null,
+      "min_df": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "preprocessor": "clasificador.texto.normalizar_texto",
+      "stop_words": null,
+      "strip_accents": null,
+      "token_pattern": "(?u)\\b\\w\\w+\\b",
+      "tokenizer": null,
+      "vocabulary": null
+    }
+  },
+  {
+    "id": "E7",
+    "algoritmo": "Naive Bayes",
+    "parametros": {
+      "alpha": 1.0
+    },
+    "stop_words": "english",
+    "parametros_clasificador": {
+      "alpha": 1.0,
+      "class_prior": null,
+      "fit_prior": true,
+      "force_alpha": true
+    },
+    "parametros_vectorizador": {
+      "analyzer": "word",
+      "binary": false,
+      "decode_error": "strict",
+      "dtype": "numpy.int64",
+      "encoding": "utf-8",
+      "input": "content",
+      "lowercase": true,
+      "max_df": 1.0,
+      "max_features": null,
+      "min_df": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "preprocessor": "clasificador.texto.normalizar_texto",
+      "stop_words": "english",
+      "strip_accents": null,
+      "token_pattern": "(?u)\\b\\w\\w+\\b",
+      "tokenizer": null,
+      "vocabulary": null
+    }
+  },
+  {
+    "id": "E8",
+    "algoritmo": "Random Forest",
+    "parametros": {
+      "n_estimators": 100,
+      "max_depth": 10
+    },
+    "stop_words": null,
+    "parametros_clasificador": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": 10,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 100,
+      "n_jobs": null,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "parametros_vectorizador": {
+      "analyzer": "word",
+      "binary": false,
+      "decode_error": "strict",
+      "dtype": "numpy.int64",
+      "encoding": "utf-8",
+      "input": "content",
+      "lowercase": true,
+      "max_df": 1.0,
+      "max_features": null,
+      "min_df": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "preprocessor": "clasificador.texto.normalizar_texto",
+      "stop_words": null,
+      "strip_accents": null,
+      "token_pattern": "(?u)\\b\\w\\w+\\b",
+      "tokenizer": null,
+      "vocabulary": null
+    }
+  }
+]

@@ -6,10 +6,10 @@ Multinomial Naive Bayes y Random Forest, con Bag of Words.
 
 ## Estado del proyecto
 
-F00 y F01 completadas. Núcleo de F02 implementado; el cierre se verifica con
-las pruebas automatizadas. F03 (experimentación), F04 (evaluación final),
-F05 (prototipo y MySQL), F06 (Colab y artículo) y F07 (cierre) pendientes.
-No existen todavía métricas experimentales definitivas del corpus real.
+F00–F03 completadas: núcleo validado y experimentación real de validación
+cruzada ejecutada. F04 (evaluación final), F05 (prototipo y MySQL),
+F06 (Colab y artículo) y F07 (cierre) pendientes. La prueba final de 80
+requisitos sigue sin evaluarse.
 
 ## Instalación y datos (Windows / PowerShell)
 
@@ -50,8 +50,11 @@ provisional de las dos configuraciones base E3 y E5, no el experimento
 completo. No ejecutarla como sustituto de F03. Sus gráficas se generan en
 `resultados/validacion_provisional/` y no se versionan.
 
-La experimentación completa y la evaluación independiente se habilitarán en
-F03 y F04. El prototipo cargará los Pipelines seleccionados desde
+La experimentación completa se ejecuta con `python ejecutar_experimentos.py`.
+Conservar los cinco reportes en `resultados/experimentos/`; el comando no
+sobrescribe ejecuciones anteriores. Ver [resultados de validación y protocolo](docs/experimentacion.md).
+E1 y E4 fueron seleccionadas por F1 macro medio de validación. La evaluación
+independiente se realizará en F04. El prototipo cargará los Pipelines seleccionados desde
 `datos/procesados/modelos.joblib` sin reentrenarlos. Solo cargar artefactos
 generados por este proyecto y de confianza. La importación y evaluación desde
 MySQL están deshabilitadas hasta revisar la integración en F05.
@@ -64,6 +67,7 @@ MySQL están deshabilitadas hasta revisar la integración en F05.
 - `clasificador/modelos.py`: catálogo de configuraciones y Pipelines.
 - `clasificador/evaluacion.py`: validación cruzada y gráficas provisionales.
 - `clasificador/entrenamiento.py`: selección, entrenamiento y persistencia.
+- `clasificador/experimentacion.py`, `ejecutar_experimentos.py`: ejecución y registro reproducible de F03.
 - `clasificador/servicio.py`: inferencia con modelos entrenados.
 - `clasificador/interfaz.py`, `repositorio.py`, `sql/`: componentes del prototipo, pendientes de adecuación y validación en F05.
 - `pruebas/`: pruebas automatizadas.
